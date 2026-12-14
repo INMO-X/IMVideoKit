@@ -1,0 +1,45 @@
+name: IMVideoKit
+options:
+  bundleIdPrefix: com.inmo.example
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGNING_ALLOWED: NO
+targets:
+  IMVideoKit_Example:
+    type: application
+    platform: iOS
+    sources:
+      - IMVideoKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.inmo.example.IMVideoKit
+        INFOPLIST_FILE: IMVideoKit/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
+  IMVideoKit_ExampleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - IMVideoKitTests
+    dependencies:
+      - target: IMVideoKit_Example
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.inmo.example.IMVideoKitTests
+        CODE_SIGNING_ALLOWED: NO
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/IMVideoKit_Example.app/IMVideoKit_Example"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  IMVideoKit_Example:
+    build:
+      targets:
+        IMVideoKit_Example: all
+        IMVideoKit_ExampleTests: [test]
+    test:
+      targets:
+        - IMVideoKit_ExampleTests

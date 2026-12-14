@@ -1,0 +1,266 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name IMVideoKit
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Alamofire
+import CryptoKit
+import Foundation
+import IMBaseKit
+import IMMediaKit
+@_exported import IMVideoKit
+import Moya
+import NvStreamingSdkCore
+import ObjectMapper
+import SSZipArchive
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_hasMissingDesignatedInitializers final public class IMVideoKit {
+  public static let shared: IMVideoKit::IMVideoKit
+  @discardableResult
+  final public func start() -> Swift::Bool
+  final public var isAuthorized: Swift::Bool {
+    get
+  }
+  final public var isLicenseFilePresent: Swift::Bool {
+    get
+  }
+  final public var templates: any IMVideoKit::IMTemplateStoring {
+    get
+  }
+  final public var composer: any IMVideoKit::IMVlogComposing {
+    get
+  }
+  final public func makePreview() -> any IMVideoKit::IMVlogPreviewing
+  final public func clearCaches()
+  final public func shutdown()
+  @objc deinit
+}
+public protocol IMVlogPreviewing : AnyObject {
+  var view: UIKit::UIView { get }
+  var isPlaying: Swift::Bool { get }
+  var duration: Foundation::TimeInterval { get }
+  var position: Foundation::TimeInterval { get }
+  var onPositionChanged: ((Foundation::TimeInterval) -> Swift::Void)? { get set }
+  var onPlayStateChanged: ((Swift::Bool) -> Swift::Void)? { get set }
+  func load(_ prepared: IMVideoKit::IMPreparedTemplate, assets: [IMVideoKit::IMVideoAsset], completion: @escaping (Swift::Result<Foundation::TimeInterval, IMVideoKit::IMVideoError>) -> Swift::Void)
+  func play()
+  func pause()
+  func seek(to position: Foundation::TimeInterval)
+  func teardown()
+  var sourceVolume: Swift::Float { get }
+  var musicVolume: Swift::Float { get }
+  func setSourceVolume(_ volume: Swift::Float)
+  func setMusicVolume(_ volume: Swift::Float)
+  var assets: [IMVideoKit::IMVideoAsset] { get }
+  func replaceAsset(at index: Swift::Int, with asset: IMVideoKit::IMVideoAsset, completion: @escaping (Swift::Result<Foundation::TimeInterval, IMVideoKit::IMVideoError>) -> Swift::Void)
+  var supportedAspectRatios: [IMVideoKit::IMVideoAspectRatio] { get }
+  var aspectRatio: IMVideoKit::IMVideoAspectRatio? { get }
+  func setAspectRatio(_ ratio: IMVideoKit::IMVideoAspectRatio, completion: @escaping (Swift::Result<Foundation::TimeInterval, IMVideoKit::IMVideoError>) -> Swift::Void)
+  var texts: [IMVideoKit::IMTemplateText] { get }
+  func text(at point: CoreFoundation::CGPoint) -> IMVideoKit::IMTemplateText?
+  @discardableResult
+  func updateText(_ text: Swift::String, for item: IMVideoKit::IMTemplateText) -> Swift::Bool
+  func frame(atMicroseconds us: Swift::Int64) -> UIKit::UIImage?
+  func textFrameInView(for item: IMVideoKit::IMTemplateText) -> CoreFoundation::CGRect?
+  func export(persist: Swift::Bool, resolution: IMVideoKit::IMVideoResolution, progress: ((Swift::Float) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> (any IMVideoKit::IMVlogHandle)?
+}
+extension IMVideoKit::IMVlogPreviewing {
+  @discardableResult
+  public func export(persist: Swift::Bool, progress: ((Swift::Float) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> (any IMVideoKit::IMVlogHandle)?
+}
+public protocol IMTemplateStoring : AnyObject {
+  func bootstrap(size: Swift::Int, completion: @escaping (Swift::Result<IMVideoKit::IMVideoTemplateLibrary, IMVideoKit::IMVideoError>) -> Swift::Void)
+  func fetchCategories(completion: @escaping (Swift::Result<[IMVideoKit::IMVideoCategory], IMVideoKit::IMVideoError>) -> Swift::Void)
+  func fetch(categoryId: Swift::String, page: Swift::Int, completion: @escaping (Swift::Result<[IMVideoKit::IMVideoTemplate], IMVideoKit::IMVideoError>) -> Swift::Void)
+  func ensureLocalAssets(for template: IMVideoKit::IMVideoTemplate, progress: ((Swift::Double) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMVideoTemplate, IMVideoKit::IMVideoError>) -> Swift::Void)
+  func fetch(page: Swift::Int, completion: @escaping (Swift::Result<[IMVideoKit::IMVideoTemplate], IMVideoKit::IMVideoError>) -> Swift::Void)
+  func isPrepared(_ template: IMVideoKit::IMVideoTemplate) -> Swift::Bool
+  func downloadedTemplates(completion: @escaping ([IMVideoKit::IMVideoTemplate]) -> Swift::Void)
+  func prepare(_ template: IMVideoKit::IMVideoTemplate, progress: ((Swift::Float) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMPreparedTemplate, IMVideoKit::IMVideoError>) -> Swift::Void)
+}
+extension IMVideoKit::IMTemplateStoring {
+  public func fetch(completion: @escaping (Swift::Result<[IMVideoKit::IMVideoTemplate], IMVideoKit::IMVideoError>) -> Swift::Void)
+  public func prepare(_ template: IMVideoKit::IMVideoTemplate, completion: @escaping (Swift::Result<IMVideoKit::IMPreparedTemplate, IMVideoKit::IMVideoError>) -> Swift::Void)
+}
+public protocol IMVlogComposing : AnyObject {
+  @discardableResult
+  func compose(_ prepared: IMVideoKit::IMPreparedTemplate, assets: [IMVideoKit::IMVideoAsset], persist: Swift::Bool, progress: ((Swift::Float) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> any IMVideoKit::IMVlogHandle
+  @discardableResult
+  func composeAuto(assets: [IMVideoKit::IMVideoAsset], persist: Swift::Bool, progress: ((Swift::Float) -> Swift::Void)?, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> any IMVideoKit::IMVlogHandle
+  func save(_ result: IMVideoKit::IMVlogResult, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void)
+  func discard(_ result: IMVideoKit::IMVlogResult)
+}
+extension IMVideoKit::IMVlogComposing {
+  @discardableResult
+  public func compose(_ prepared: IMVideoKit::IMPreparedTemplate, assets: [IMVideoKit::IMVideoAsset], progress: ((Swift::Float) -> Swift::Void)? = nil, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> any IMVideoKit::IMVlogHandle
+  @discardableResult
+  public func composeAuto(assets: [IMVideoKit::IMVideoAsset], progress: ((Swift::Float) -> Swift::Void)? = nil, completion: @escaping (Swift::Result<IMVideoKit::IMVlogResult, IMVideoKit::IMVideoError>) -> Swift::Void) -> any IMVideoKit::IMVlogHandle
+}
+public protocol IMVlogHandle : AnyObject {
+  func cancel()
+}
+public struct IMVideoTemplate : Swift::Equatable {
+  public let id: Swift::String
+  public let categoryId: Swift::String
+  public let name: Swift::String
+  public let coverPath: Swift::String
+  public let shotsNumber: Swift::Int
+  public var previewVideoPath: Swift::String? {
+    get
+  }
+  public var localCoverPath: Swift::String? {
+    get
+  }
+  public var duration: Swift::Double {
+    get
+  }
+  public var supportsAuto: Swift::Bool {
+    get
+  }
+  public init(id: Swift::String, categoryId: Swift::String, name: Swift::String, coverPath: Swift::String, shotsNumber: Swift::Int, zipSha256: Swift::String, zipSize: Swift::Int64, updatedAt: Swift::String)
+  public static func == (lhs: IMVideoKit::IMVideoTemplate, rhs: IMVideoKit::IMVideoTemplate) -> Swift::Bool
+  public var downloadSizeBytes: Swift::Int64 {
+    get
+  }
+}
+public struct IMVideoCategory : Swift::Equatable {
+  public let id: Swift::String
+  public let name: Swift::String
+  public let sortOrder: Swift::Int
+  public init(id: Swift::String, name: Swift::String, sortOrder: Swift::Int)
+  public static func == (a: IMVideoKit::IMVideoCategory, b: IMVideoKit::IMVideoCategory) -> Swift::Bool
+}
+public struct IMVideoTemplateLibrary {
+  public let categories: [IMVideoKit::IMVideoCategory]
+  public let selectedCategoryId: Swift::String?
+  public let templates: [IMVideoKit::IMVideoTemplate]
+  public init(categories: [IMVideoKit::IMVideoCategory], selectedCategoryId: Swift::String?, templates: [IMVideoKit::IMVideoTemplate])
+}
+public struct IMTemplateFootage : Swift::Equatable {
+  public enum Kind : Swift::Equatable {
+    case any
+    case video
+    case image
+    public static func == (a: IMVideoKit::IMTemplateFootage.IMVideoKit::Kind, b: IMVideoKit::IMTemplateFootage.IMVideoKit::Kind) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let id: Swift::String
+  public let kind: IMVideoKit::IMTemplateFootage.IMVideoKit::Kind
+  public let duration: Foundation::TimeInterval
+  public init(id: Swift::String, kind: IMVideoKit::IMTemplateFootage.IMVideoKit::Kind, duration: Foundation::TimeInterval)
+  public static func == (a: IMVideoKit::IMTemplateFootage, b: IMVideoKit::IMTemplateFootage) -> Swift::Bool
+}
+public enum IMTemplateDisplaySlot : Swift::Equatable {
+  case fillable(index: Swift::Int)
+  case locked
+  public static func == (a: IMVideoKit::IMTemplateDisplaySlot, b: IMVideoKit::IMTemplateDisplaySlot) -> Swift::Bool
+}
+public struct IMPreparedTemplate {
+  public let template: IMVideoKit::IMVideoTemplate
+  public let packageId: Swift::String
+  public let footages: [IMVideoKit::IMTemplateFootage]
+  public let displaySlots: [IMVideoKit::IMTemplateDisplaySlot]
+  public init(template: IMVideoKit::IMVideoTemplate, packageId: Swift::String, footages: [IMVideoKit::IMTemplateFootage], displaySlots: [IMVideoKit::IMTemplateDisplaySlot] = [])
+}
+public enum IMVideoAspectRatio : Swift::Int, Swift::CaseIterable {
+  case r16x9
+  case r1x1
+  case r9x16
+  case r4x3
+  case r3x4
+  case r18x9
+  case r9x18
+  public var displayName: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [IMVideoKit::IMVideoAspectRatio]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [IMVideoKit::IMVideoAspectRatio] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct IMTemplateText : Swift::Equatable {
+  public let id: Swift::String
+  public let text: Swift::String
+  public let itemIndex: Swift::Int
+  public let isCompound: Swift::Bool
+  public let timeUs: Swift::Int64
+  public init(id: Swift::String, text: Swift::String, itemIndex: Swift::Int, isCompound: Swift::Bool, timeUs: Swift::Int64 = -1)
+  public static func == (a: IMVideoKit::IMTemplateText, b: IMVideoKit::IMTemplateText) -> Swift::Bool
+}
+public struct IMVideoAsset : Swift::Equatable {
+  public enum Kind : Swift::Equatable {
+    case image
+    case video
+    public static func == (a: IMVideoKit::IMVideoAsset.IMVideoKit::Kind, b: IMVideoKit::IMVideoAsset.IMVideoKit::Kind) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let path: Swift::String
+  public let kind: IMVideoKit::IMVideoAsset.IMVideoKit::Kind
+  public let duration: Foundation::TimeInterval
+  public let coverPath: Swift::String?
+  public init(path: Swift::String, kind: IMVideoKit::IMVideoAsset.IMVideoKit::Kind, duration: Foundation::TimeInterval, coverPath: Swift::String? = nil)
+  public var thumbnailPath: Swift::String {
+    get
+  }
+  public static func == (lhs: IMVideoKit::IMVideoAsset, rhs: IMVideoKit::IMVideoAsset) -> Swift::Bool
+  public func fits(_ footage: IMVideoKit::IMTemplateFootage) -> Swift::Bool
+}
+public struct IMVlogResult {
+  public let videoURL: Foundation::URL
+  public let isSaved: Swift::Bool
+  public let duration: Foundation::TimeInterval
+  public let templateName: Swift::String
+}
+public enum IMVideoResolution : Swift::Equatable {
+  case p480
+  case p720
+  case p1080
+  public var shortEdge: Swift::Int {
+    get
+  }
+  public static func == (a: IMVideoKit::IMVideoResolution, b: IMVideoKit::IMVideoResolution) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum IMVideoError : Swift::Error, Swift::Equatable {
+  case unauthorized
+  case emptyInput
+  case assetNotFound(Swift::String)
+  case assetMismatch(Swift::String)
+  case network(Swift::String)
+  case templateDownloadFailed(Swift::String)
+  case templateInstallFailed(Swift::String)
+  case noTemplateAvailable
+  case busy
+  case engineUnavailable
+  case composeFailed(Swift::String)
+  case cancelled
+  public static func == (a: IMVideoKit::IMVideoError, b: IMVideoKit::IMVideoError) -> Swift::Bool
+}
+extension IMVideoKit::IMVideoError : Foundation::LocalizedError {
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+extension IMVideoKit::IMTemplateFootage.IMVideoKit::Kind : Swift::Hashable {}
+extension IMVideoKit::IMVideoAspectRatio : Swift::Equatable {}
+extension IMVideoKit::IMVideoAspectRatio : Swift::Hashable {}
+extension IMVideoKit::IMVideoAspectRatio : Swift::RawRepresentable {}
+extension IMVideoKit::IMVideoAsset.IMVideoKit::Kind : Swift::Hashable {}
+extension IMVideoKit::IMVideoResolution : Swift::Hashable {}

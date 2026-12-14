@@ -1,0 +1,10 @@
+framework module IMVideoKit {
+  umbrella header "IMVideoKit.h"
+  export *
+
+  module * { export * }
+}
+
+module IMVideoKit.Swift {
+  header "IMVideoKit-Swift.h"
+}

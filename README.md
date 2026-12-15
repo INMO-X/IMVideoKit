@@ -16,9 +16,9 @@ platform :ios, '15.0'
 use_frameworks! :linkage => :static
 
 target 'YourApp' do
-  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.2'
-  pod 'IMMediaKit', :git => 'https://github.com/INMO-X/IMMediaKit.git', :tag => '0.1.2'
-  pod 'IMVideoKit', :git => 'https://github.com/INMO-X/IMVideoKit.git', :tag => '0.1.2'
+  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.5'
+  pod 'IMMediaKit', :git => 'https://github.com/INMO-X/IMMediaKit.git', :tag => '0.1.5'
+  pod 'IMVideoKit', :git => 'https://github.com/INMO-X/IMVideoKit.git', :tag => '0.1.5'
 end
 
 post_install do |installer|
@@ -32,7 +32,7 @@ post_install do |installer|
 end
 ```
 
-依赖版本与打这个包时一致：IMBaseKit 0.1.2、IMMediaKit/Core 0.1.2、Moya 15.0.0、ObjectMapper 4.4.2、SSZipArchive 2.4.3。
+依赖版本与打这个包时一致：IMBaseKit 0.1.3、IMMediaKit/Core 0.1.3、Moya 15.0.0、ObjectMapper 4.4.2、SSZipArchive 2.4.3。
 
 `IMVideoKitResources.bundle` 是美摄授权 `.lic`，绑定宿主 Bundle ID。`IMVideoKit.bundle` 是隐私清单。两个名字都不能改。业务代码不要 `import NvStreamingSdkCore`。
 
@@ -49,4 +49,4 @@ _ = IMVideoKit.shared.start()
 
 `isLicenseFilePresent` 只检查资源包里有没有 `.lic`，不消耗一次性授权校验。Release 二进制里授权失败不会放行合成。
 
-细节见 [docs/USAGE.md](docs/USAGE.md)，隐私见 [docs/PRIVACY.md](docs/PRIVACY.md)。[Example/](Example/) 用 tag `0.1.2`。
+细节见 [docs/USAGE.md](docs/USAGE.md)，隐私见 [docs/PRIVACY.md](docs/PRIVACY.md)。[Example/](Example/) 用 tag `0.1.5`。

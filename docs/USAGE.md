@@ -7,9 +7,9 @@ platform :ios, '15.0'
 use_frameworks! :linkage => :static
 
 target 'YourApp' do
-  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.2'
-  pod 'IMMediaKit', :git => 'https://github.com/INMO-X/IMMediaKit.git', :tag => '0.1.2'
-  pod 'IMVideoKit', :git => 'https://github.com/INMO-X/IMVideoKit.git', :tag => '0.1.2'
+  pod 'IMBaseKit', :git => 'https://github.com/INMO-X/IMBaseKit.git', :tag => '0.1.5'
+  pod 'IMMediaKit', :git => 'https://github.com/INMO-X/IMMediaKit.git', :tag => '0.1.5'
+  pod 'IMVideoKit', :git => 'https://github.com/INMO-X/IMVideoKit.git', :tag => '0.1.5'
 end
 ```
 

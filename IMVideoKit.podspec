@@ -5,7 +5,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'IMVideoKit'
-  s.version          = '0.1.2'
+  s.version          = '0.1.5'
   s.summary          = 'INMO template video SDK (static XCFramework)'
   s.description      = <<-DESC
   无 UI 的模板成片 SDK 静态二进制。美摄 NvStreamingSdkCore 以独立动态 xcframework
@@ -33,8 +33,8 @@ Pod::Spec.new do |s|
     'IMVideoKit' => ['IMVideoKit/Resources/PrivacyInfo.xcprivacy']
   }
 
-  s.dependency 'IMBaseKit', '0.1.2'
-  s.dependency 'IMMediaKit/Core', '0.1.2'
+  s.dependency 'IMBaseKit', '0.1.5'
+  s.dependency 'IMMediaKit/Core', '0.1.5'
   s.dependency 'Moya', '15.0.0'
   s.dependency 'ObjectMapper', '4.4.2'
   s.dependency 'SSZipArchive', '2.4.3'
